@@ -13,32 +13,25 @@ Developer checklist:
 Use the `develop` branch--or feature subbranches--to develop the project, then squash-merge to main when appropriate (e.g. when data collection begins). Moreover, use (a simplified version of) [Git Flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow).
 
 # Integrated Project Structure
-If this project has hardware and software components, store them in a logical structure, like below:
+Do not upload data files to the repo, unless necessary and GDPR-safe. 
+NOTE: GDPR best practice is to store participant data outside version control systems. You could read from external configured path like:
+
+```
+Application.persistentDataPath
+```
+
+If kept inside the repo, it must be properly ignored and never committed. Follow the following structure for better GDPR compliance:
 
 ```
 repo/
-├── hardware/
-│   ├── firmware/
-│   │   └── sketch1/
-│   │       └── sketch1.ino
-│   ├── 3dprint/
-│   └── pcb/
-├── software/
-│   ├── python/
-│   │   └── main.py
-│   └── web/
+├── UnityProject/ 
+├── ResearchData/
 └── documentation/
 ```
-The documentation folder can be used to keep manuals, data-sheets, etc.
+The documentation folder can be used to keep manuals, instructions, etc.
 
 # LFS
 If you expect to have files larger than 50 MB, you must use [Git LFS](https://git-lfs.com/). To use it, create a folder to house the large files, and add it to .gitattributes like so: `**/lfs/** filter=lfs diff=lfs merge=lfs -text`. This will track all contents of any folder named lfs using LFS. Alternatively, manually add the files you wish to track with lfs.
 
-# Ignore Research Data
-Do not upload data files to the repo, unless necessary and GDPR-safe. If the scripts inside the repo process raw data, or produce data, create a suitable .gitignore file to prevent them from being uploaded. For example, create a data folder, add a .gitignore file to it, and add the content below to that. This will cause all other files in that directory to be ignored.
-
-```
-// Ignore everything in this directory, except this file:
-*
-!.gitignore
-```
+# Credentials
+Make sure to keep any secure information in the `Confidential` folder. It is a better practice to keep APIkeys in .env files or system environment variables. That way, APIkeys are stay on your local machine.
