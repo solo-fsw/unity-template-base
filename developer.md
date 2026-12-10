@@ -31,7 +31,67 @@ repo/
 The documentation folder can be used to keep manuals, instructions, etc.
 
 # LFS
-If you expect to have files larger than 50 MB, you must use [Git LFS](https://git-lfs.com/). To use it, create a folder to house the large files, and add it to .gitattributes like so: `**/lfs/** filter=lfs diff=lfs merge=lfs -text`. This will track all contents of any folder named lfs using LFS. Alternatively, manually add the files you wish to track with lfs.
+If you expect to have files larger than 50 MB, you must use [Git LFS](https://git-lfs.com/). Follow these steps to initialize Git LFS and commit the `.gitignore` file in your newly created Unity project.
+#### 1. Run the setup script
+
+Make sure GitLFS is installed in your system. To verify, see `Step 4`.
+To make the setup script executable:
+
+```
+chmod +x scripts/setup-git.sh
+```
+
+Run the script:
+
+```
+./scripts/setup-git.sh
+```
+
+The script will automatically:
+- Check whether Git LFS is installed.
+- Initialize Git LFS.
+- Display the configured Git LFS tracking patterns.
+- Check whether `.gitignore` exists.
+- Stage and commit `.gitignore` if it has changes.
+
+#### 2. Verify Git LFS
+
+Check that Git LFS is initialized:
+
+```
+git lfs install
+git lfs track
+```
+
+Check the Git status:
+
+```
+git status
+```
+
+#### 3. Track additional large files (optional)
+
+If you add large files that aren't covered by the default `.gitattributes`, you can explicitly track them.
+For example:
+
+```
+git lfs track "Assets/Textures/LargeTexture.png"
+```
+
+Commit the updated tracking configuration:
+```
+git add .gitattributes
+git commit -m "chore: configure Git LFS tracking"
+```
+
+#### 4. Push your changes
+
+Push your changes to GitHub:
+```
+git push
+```
+
+**You're all set!** Git LFS is initialized, `.gitignore` is committed, and your Unity project is ready for development.
 
 # Credentials
-Make sure to keep any secure information in the `Confidential` folder. It is a better practice to keep APIkeys in .env files or system environment variables. That way, APIkeys are stay on your local machine.
+Make sure to keep any secure information in the `Confidential` folder. It is a good practice to keep APIkeys in .env files or system environment variables. That way, APIkeys are stay on your local machine.
