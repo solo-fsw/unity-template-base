@@ -1,0 +1,30 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww37860\viewh20540\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+#Instead of adding all audio/texture/image files to Git LFS, it is better to add only specific large  in your project.\
+# If you have many large file in one specific file format, it is handy to add that file format to make your life easy.\
+\
+# Source images and textures\
+*.psd filter=lfs diff=lfs merge=lfs -text\
+*.psb filter=lfs diff=lfs merge=lfs -text\
+*.exr filter=lfs diff=lfs merge=lfs -text\
+*.hdr filter=lfs diff=lfs merge=lfs -text\
+\
+# Video files\
+*.mp4 filter=lfs diff=lfs merge=lfs -text\
+*.mov filter=lfs diff=lfs merge=lfs -text\
+*.avi filter=lfs diff=lfs merge=lfs -text\
+\
+# Build and distribution files\
+*.apk filter=lfs diff=lfs merge=lfs -text\
+*.aab filter=lfs diff=lfs merge=lfs -text\
+*.unitypackage filter=lfs diff=lfs merge=lfs -text\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 # Unity files to track with Git LFS\
+}
